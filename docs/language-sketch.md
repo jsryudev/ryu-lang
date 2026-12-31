@@ -1,51 +1,32 @@
 # Language sketch
 
-The syntax of ryu-lang on one page. This is a work in progress for stage 0.
-
-```
-struct Point { x: Float, y: Float }
-
-enum Shape {
-    circle(center: Point, radius: Float)
-    rect(width: Float, height: Float)
-}
-
-fn area(of shape: Shape) -> Float {
-    match shape {
-        .circle(_, r) => 3.14 * r * r
-        .rect(w, h) => w * h
-    }
-}
-
-fn fib(_ n: Int) -> Int {
-    if n < 2 { n } else { fib(n - 1) + fib(n - 2) }
-}
-
-var total = 0
-for i in 0..<10 { total = total + fib(i) }
-print(total)
-print(area(of: Shape.rect(width: 2.0, height: 3.0)))
-```
-
-## Bindings
-
-`let` declares a constant and `var` declares a variable.
+The syntax of ryu-lang on one page. The programs in [examples](../examples) use only what is described here.
 
 ## Statements
 
-A newline ends a statement, so there are no required semicolons. As in Go, the lexer decides which newlines count.
+Code runs from the top of the file, without a `main` function. `//` starts a comment. A newline ends a statement when the line could end there, as in Go, so `else` goes on the same line as the `}` before it.
 
-## Blocks and `if`
+## Bindings and types
 
-Blocks and `if` are expressions. The value of a block is the value of its last expression.
+`let` declares a constant and `var` a variable. The type is optional: `let x = 1` or `let x: Int = 1`.
 
-## Loops
+The basic types are `Int` (64-bit), `Float` (64-bit), `Bool`, and `String`. `Float(n)` and `Int(x)` convert between numbers. Nothing converts implicitly, so `1 + 2.0` is a type error, with one exception: a `T` is accepted where a `T?` is expected.
 
-`while` repeats while a condition is true. `for` runs over a range, such as `0..<3`, or an array.
+## Operators
 
-## Functions
+`+ - * / %`, `== != < <= > >=`, `&& || !`, and `+` to join strings. `Int` division rounds toward zero. A program stops with an error when an `Int` calculation overflows.
 
-`fn` declares a function. Calls name their arguments, as in Swift:
+## Strings
+
+`"fib(\(i)) = \(fib(i))"` puts the value of any basic-type expression into a string. `\n`, `\"`, and `\\` are escapes.
+
+## Control flow
+
+Blocks, `if`, and `match` are expressions. A block has the value of its last expression, and `return` leaves a function early. An `if` without `else` has no value. `while` repeats while a condition is true, and `for` runs over a range such as `0..<3` or an array.
+
+## Functions and closures
+
+A function without `->` returns nothing. Calls name their arguments. A parameter can have a separate name for the caller, or `_` for none:
 
 | Declaration | Call |
 | --- | --- |
@@ -53,30 +34,37 @@ Blocks and `if` are expressions. The value of a block is the value of its last e
 | `fn area(of shape: Shape) -> Float` | `area(of: shape)` |
 | `fn fib(_ n: Int) -> Int` | `fib(10)` |
 
-## Basic types
+`fn(x: Int) -> Int { x * 2 }` is a closure of type `fn(Int) -> Int`. Closures share the variables around them, and are called without labels.
 
-`Int` (64-bit), `Float` (64-bit), `Bool`, and `String`. There are no implicit conversions, so `1 + 2.0` is a type error. A program stops with an error when an `Int` calculation overflows.
+## Structs and enums
+
+```
+struct Point { x: Float, y: Float }
+
+enum Tree {
+    leaf
+    indirect node(left: Tree, value: Int, right: Tree)
+}
+```
+
+Fields and cases are separated by commas or newlines. `Point(x: 1.0, y: 2.0)` and `Tree.leaf` create values. Structs, enums, and arrays are copied when they are assigned, and there are no classes. A case that contains its own enum is marked `indirect`.
+
+Both can have methods, which reach fields through `self.`. A method that changes `self` is marked `mutating`.
+
+`match` picks a branch by case and binds the values inside it: `.node(left, value, _) => value`. Leaving out a case is a compile-time error.
 
 ## Arrays
 
-`[Int]` is an array of `Int`. Arrays are built into the compiler.
+`[1, 2, 3]` has the type `[Int]`. Arrays have `items.count`, `items.append(4)`, and `items[i]`. A program stops with an error when an index is out of range.
 
-## Structs
+## Missing values and errors
 
-A struct groups named fields. Structs are value types: assigning one copies it. There are no classes.
+`Int?` holds an `Int` or `nil`, and `if let` takes the value out. Expected failures are returned as a `T?` or an enum. `panic("message")` stops the program.
 
-## Enums and `match`
+## Printing
 
-Each case of an enum can carry values. `match` picks a branch by case, and leaving out a case is a compile-time error.
+`print` writes one basic-type value and a newline. A `Float` always shows a decimal point, such as `6.0`.
 
 ## Planned for later
 
 - **User-defined generics**, such as `fn first<T>(...)`. They are left out of the first version and will be implemented after stage 6.
-
-## Not decided yet
-
-- Missing values and errors
-- Methods
-- Closures
-- Enums that contain themselves
-- Array and string operations

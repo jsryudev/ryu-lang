@@ -18,7 +18,7 @@ The example programs from stage 0 are the test suite for every later stage. The 
 
 ### Stage 1: Lexer and parser
 
-- **Build:** a lexer and parser, without a parser generator.
+- **Build:** a lexer and parser, without a parser generator. String interpolation is included.
 - **Learn:** regular languages, finite automata, context-free grammars, recursive descent, Pratt parsing.
 - **Done when:** the syntax tree of each example can be printed, and syntax errors report a line and column.
 
@@ -58,7 +58,7 @@ Pick one and go deep:
 
 ### User-defined generics
 
-Functions and types that work with any type, such as `fn first<T>(...)`. They are planned for after stage 6, because they add a lot of work to both type checking and code generation. Until then, arrays are the only type that takes another type, and they are built into the compiler.
+Functions and types that work with any type, such as `fn first<T>(...)`. They are planned for after stage 6, because they add a lot of work to both type checking and code generation. Until then, arrays (`[T]`) and missing values (`T?`) are the only types that take another type, and both are built into the compiler.
 
 ## Reading
 
