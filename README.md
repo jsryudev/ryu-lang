@@ -51,3 +51,7 @@ AI writes the code, the tests, and the documentation. I make the design decision
 1. The AI explains the concept behind the next part.
 2. I answer a quiz about it.
 3. The AI implements that part only after I get the quiz right.
+
+## License
+
+[MIT](LICENSE)
