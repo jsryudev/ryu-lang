@@ -1,0 +1,20 @@
+// A missing value is nil, and if let takes the value out.
+
+fn find(_ target: Int, items: [Int]) -> Int? {
+    for i in 0..<items.count {
+        if items[i] == target { return i }
+    }
+    nil
+}
+
+fn describe(_ target: Int, items: [Int]) -> String {
+    if let i = find(target, items: items) {
+        "\(target) is at index \(i)"
+    } else {
+        "\(target) is missing"
+    }
+}
+
+let items = [4, 8, 15]
+print(describe(8, items: items))
+print(describe(9, items: items))

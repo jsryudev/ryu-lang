@@ -1,0 +1,27 @@
+// Closures share the variables around them, and can be passed to functions.
+
+fn makeCounter() -> fn() -> Int {
+    var count = 0
+    fn() -> Int {
+        count = count + 1
+        count
+    }
+}
+
+let first = makeCounter()
+let second = makeCounter()
+print(first())
+print(first())
+print(second())
+
+fn transform(_ items: [Int], with change: fn(Int) -> Int) -> [Int] {
+    var result: [Int] = []
+    for item in items {
+        result.append(change(item))
+    }
+    result
+}
+
+for item in transform([1, 2, 3], with: fn(x: Int) -> Int { x * 10 }) {
+    print(item)
+}

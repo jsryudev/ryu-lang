@@ -1,0 +1,22 @@
+// A while loop, an early return, and an array that grows.
+
+fn isPrime(_ n: Int) -> Bool {
+    if n < 2 { return false }
+    var divisor = 2
+    while divisor * divisor <= n {
+        if n % divisor == 0 { return false }
+        divisor = divisor + 1
+    }
+    true
+}
+
+var primes: [Int] = []
+for n in 0..<30 {
+    if isPrime(n) { primes.append(n) }
+}
+
+var line = ""
+for prime in primes {
+    line = line + "\(prime) "
+}
+print(line + "(\(primes.count) primes)")

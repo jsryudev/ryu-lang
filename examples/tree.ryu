@@ -1,0 +1,42 @@
+// A binary search tree, built from an enum that contains itself.
+
+enum Tree {
+    leaf
+    indirect node(left: Tree, value: Int, right: Tree)
+
+    fn inserting(_ new: Int) -> Tree {
+        match self {
+            .leaf => Tree.node(left: Tree.leaf, value: new, right: Tree.leaf)
+            .node(left, value, right) => if new < value {
+                Tree.node(left: left.inserting(new), value: value, right: right)
+            } else {
+                Tree.node(left: left, value: value, right: right.inserting(new))
+            }
+        }
+    }
+
+    fn sum() -> Int {
+        match self {
+            .leaf => 0
+            .node(left, value, right) => left.sum() + value + right.sum()
+        }
+    }
+
+    fn printInOrder() {
+        match self {
+            .leaf => {}
+            .node(left, value, right) => {
+                left.printInOrder()
+                print(value)
+                right.printInOrder()
+            }
+        }
+    }
+}
+
+var tree = Tree.leaf
+for value in [5, 2, 8, 1] {
+    tree = tree.inserting(value)
+}
+tree.printInOrder()
+print("sum: \(tree.sum())")

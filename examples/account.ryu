@@ -1,0 +1,31 @@
+// Methods that change a struct, copies that stay separate, and a failure returned as an enum.
+
+enum Withdrawal {
+    done(balance: Int)
+    refused(missing: Int)
+}
+
+struct Account {
+    balance: Int
+
+    mutating fn withdraw(_ amount: Int) -> Withdrawal {
+        if amount > self.balance {
+            return Withdrawal.refused(missing: amount - self.balance)
+        }
+        self.balance = self.balance - amount
+        Withdrawal.done(balance: self.balance)
+    }
+}
+
+fn report(_ result: Withdrawal) {
+    match result {
+        .done(balance) => print("done, \(balance) left")
+        .refused(missing) => print("refused, \(missing) short")
+    }
+}
+
+var account = Account(balance: 100)
+let copy = account
+report(account.withdraw(70))
+report(account.withdraw(70))
+print("account: \(account.balance), copy: \(copy.balance)")

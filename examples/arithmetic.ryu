@@ -1,0 +1,12 @@
+// Operator precedence, and the difference between Int and Float.
+
+let x = 1 + 2 * 3
+print(x)
+
+print((1 + 2) * 3)
+print(10 - 4 - 3)
+print(7 / 2)
+print(7 % 2)
+print(7.0 / 2.0)
+print(Float(x) / 2.0)
+print(x > 5 && !(x == 10))
