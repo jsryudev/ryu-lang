@@ -1,6 +1,6 @@
 # ryu-lang
 
-A programming language I am building from scratch to learn how programming languages work, from source text to native code.
+A programming language I am designing, and building with AI, to learn how programming languages work, from source text to native code.
 
 > **Status:** stage 0, designing the language. There is nothing to run yet.
 
@@ -46,4 +46,8 @@ The compiler is written in Swift, the language I know best. Swift, Rust, and Go 
 
 ## How I work
 
-I write the implementation by hand, because that is how I learn. I use AI assistance for explanations, exercises, tests, code review, and project documentation.
+AI writes the code, the tests, and the documentation. I make the design decisions, and I learn through a quiz on each part:
+
+1. The AI explains the concept behind the next part.
+2. I answer a quiz about it.
+3. The AI implements that part only after I get the quiz right.

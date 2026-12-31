@@ -1,15 +1,18 @@
 # ryu-lang
 
-A programming language built by hand to learn how languages work. `PLAN.md` defines the stages and when each one is done.
+A programming language built to learn how languages work. `PLAN.md` defines the stages and when each one is done.
 
-## Division of work
+## Quiz gate
 
-The maintainer writes the implementation, because writing it is the point of the project. The agent is a **tutor**: explain concepts, set exercises, write tests, and review code.
+The maintainer makes the design decisions and learns by answering quizzes. The agent writes the code. Every part of the implementation passes through the **quiz gate**, in this order:
 
-- When the maintainer is stuck, give the smallest hint that unblocks them. Show a full solution when they ask for one.
-- Label implementation issues `ready-for-human`.
+1. **Explain** the concept the part depends on. Read `learning/MISSION.md` for the goal and cite a source from `learning/RESOURCES.md`.
+2. **Quiz** the maintainer on that concept, then wait for the answers. Ask questions that need reasoning about a concrete ryu-lang program, and keep the options alike in length so that the format gives nothing away.
+3. **Mark** the answers. For each wrong one, explain the misunderstanding and ask a new question on the same point. The gate opens when every point has been answered correctly.
+4. **Implement** the part with its tests, and commit it.
+5. **Record** what the maintainer demonstrated in `learning/learning-records/`.
 
-Before teaching a concept, read `learning/MISSION.md` for the goal and `learning/RESOURCES.md` for sources to cite. When the maintainer demonstrates understanding of something non-trivial, record it in `learning/learning-records/`.
+Documentation, repository setup, and language design discussions need no quiz.
 
 ## Conventions
 

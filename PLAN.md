@@ -4,7 +4,7 @@ ryu-lang is built in stages. Each stage teaches one area of computer science and
 
 ## How the stages fit together
 
-The first pass is a thin slice, not a finished stage 1: `let x = 1 + 2 * 3` and `print(x)` go all the way through the lexer, the parser, and the interpreter. After that, features are added one at a time.
+The first pass is a thin slice, not a finished stage 1: `let x = 1 + 2 * 3` and `print(x)` go all the way through the lexer, the parser, and the interpreter. After that, features are added one at a time. Each part is implemented by AI once I have passed a quiz on the concept behind it.
 
 The example programs from stage 0 are the test suite for every later stage. The interpreter, the bytecode VM, and the native compiler must all produce the same output for them.
 
@@ -18,7 +18,7 @@ The example programs from stage 0 are the test suite for every later stage. The 
 
 ### Stage 1: Lexer and parser
 
-- **Build:** a hand-written lexer and parser, without a parser generator.
+- **Build:** a lexer and parser, without a parser generator.
 - **Learn:** regular languages, finite automata, context-free grammars, recursive descent, Pratt parsing.
 - **Done when:** the syntax tree of each example can be printed, and syntax errors report a line and column.
 
