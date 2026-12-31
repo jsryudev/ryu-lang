@@ -15,6 +15,7 @@ A programming language I am designing, and building with AI, to learn how progra
 | 4 | Bytecode VM | Planned |
 | 5 | Native compilation with LLVM | Planned |
 | 6 | One distinctive feature, explored in depth | Planned |
+| Later | User-defined generics | Planned, not in the first version |
 
 [PLAN.md](PLAN.md) describes what each stage builds, what it teaches, and when it counts as done.
 

@@ -54,6 +54,12 @@ Pick one and go deep:
 - **Ownership and borrow checking**, as in Rust
 - **Lightweight threads and channels**, as in Go
 
+## Planned for later
+
+### User-defined generics
+
+Functions and types that work with any type, such as `fn first<T>(...)`. They are planned for after stage 6, because they add a lot of work to both type checking and code generation. Until then, arrays are the only type that takes another type, and they are built into the compiler.
+
 ## Reading
 
 [learning/RESOURCES.md](learning/RESOURCES.md) lists the books and courses, and which stage each one is for.

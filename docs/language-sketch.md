@@ -69,6 +69,10 @@ A struct groups named fields. Structs are value types: assigning one copies it. 
 
 Each case of an enum can carry values. `match` picks a branch by case, and leaving out a case is a compile-time error.
 
+## Planned for later
+
+- **User-defined generics**, such as `fn first<T>(...)`. They are left out of the first version and will be implemented after stage 6.
+
 ## Not decided yet
 
 - Missing values and errors
