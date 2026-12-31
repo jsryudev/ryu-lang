@@ -2,14 +2,34 @@
 
 A programming language I am designing, and building with AI, to learn how programming languages work, from source text to native code.
 
-> **Status:** stage 0, designing the language. There is nothing to run yet.
+> **Status:** the language is designed, and stage 1, the lexer and parser, is next. There is nothing to run yet.
+
+## A first look
+
+```
+enum Shape {
+    circle(radius: Float)
+    rect(width: Float, height: Float)
+}
+
+fn area(of shape: Shape) -> Float {
+    match shape {
+        .circle(r) => 3.14 * r * r
+        .rect(w, h) => w * h
+    }
+}
+
+print("area: \(area(of: Shape.rect(width: 2.0, height: 3.0)))")
+```
+
+The [language sketch](docs/language-sketch.md) describes the whole syntax on one page, and [examples](examples) has eight complete programs.
 
 ## Roadmap
 
 | Stage | Goal | Status |
 | --- | --- | --- |
-| 0 | Language sketch and example programs | In progress |
-| 1 | Lexer and parser | Planned |
+| 0 | Language sketch and example programs | Done |
+| 1 | Lexer and parser | In progress |
 | 2 | Tree-walking interpreter | Planned |
 | 3 | Type checker | Planned |
 | 4 | Bytecode VM | Planned |
@@ -41,7 +61,8 @@ The compiler is written in Swift, the language I know best. Swift, Rust, and Go 
 ## Finding your way around
 
 - [PLAN.md](PLAN.md): the stages in detail
-- [docs/language-sketch.md](docs/language-sketch.md): the syntax decided so far
+- [docs/language-sketch.md](docs/language-sketch.md): the syntax on one page
+- [examples](examples): programs with their expected output, used as the test suite
 - [docs/adr](docs/adr): design decisions and the reasons behind them
 - [learning](learning): what I want to learn, and the books and courses I use
 - [Milestones](https://github.com/jsryudev/ryu-lang/milestones): current progress
