@@ -40,6 +40,7 @@ The compiler is written in Swift, the language I know best. Swift, Rust, and Go 
 ## Finding your way around
 
 - [PLAN.md](PLAN.md): the stages in detail
+- [docs/language-sketch.md](docs/language-sketch.md): the syntax decided so far
 - [docs/adr](docs/adr): design decisions and the reasons behind them
 - [learning](learning): what I want to learn, and the books and courses I use
 - [Milestones](https://github.com/jsryudev/ryu-lang/milestones): current progress
